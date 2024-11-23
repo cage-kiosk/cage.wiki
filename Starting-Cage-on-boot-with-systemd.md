@@ -30,6 +30,7 @@ After=getty@%i.service
 [Service]
 Type=simple
 ExecStart=/usr/bin/cage /usr/bin/gtk3-widget-factory
+ExecStartPost=+sh -c "tty_name='%i'; exec doas chvt ${tty_name#tty}"
 Restart=always
 User=cage
 # Log this user with utmp, letting it show up with commands 'w' and
