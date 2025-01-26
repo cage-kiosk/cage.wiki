@@ -62,5 +62,5 @@ xkeyboard-config(7).
   backend.
 * `XCURSOR_PATH`: directory where xcursors are located.
 
-For a complete list of wlroots environment variables, see
-https://github.com/swaywm/wlroots/blob/master/docs/env_vars.md.
+For a complete list of wlroots environment variables, see:
+https://gitlab.freedesktop.org/wlroots/wlroots/-/blob/master/docs/env_vars.md
