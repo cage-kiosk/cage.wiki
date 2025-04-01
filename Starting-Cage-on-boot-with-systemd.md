@@ -4,7 +4,7 @@ In order to integrate Cage in the boot process like this, we need to configure a
 
 First, the systemd unit file. Place the following template unit file in `/etc/systemd/system/cage@.service`:
 
-```
+```ini
 # This is a system unit for launching Cage with auto-login as the
 # user configured here. For this to work, wlroots must be built
 # with systemd logind support.
@@ -30,7 +30,7 @@ After=getty@%i.service
 [Service]
 Type=simple
 ExecStart=/usr/bin/cage /usr/bin/gtk3-widget-factory
-ExecStartPost=+sh -c "tty_name='%i'; exec chvt ${tty_name#tty}"
+ExecStartPost=+sh -c "tty_name='%i'; exec chvt $${tty_name#tty}"
 Restart=always
 User=cage
 # Log this user with utmp, letting it show up with commands 'w' and
